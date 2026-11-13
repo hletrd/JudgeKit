@@ -7,13 +7,10 @@ import { z } from "zod";
 // Live metadata (display name / description / token limit) comes from the
 // `/v1beta/models` fetch. Order matters: shown top-first in the picker.
 export const RECOMMENDED_GEMINI_MODELS = [
-  "gemini-3.8-flash", // GA, default
-  "gemini-3.7-flash", // GA
-  "gemini-3.6-flash", // GA
+  "gemini-4-hydrogen", // stable, default
   "gemini-3.5-flash-lite", // GA
   "gemini-3.1-pro-preview", // preview
   "gemini-3.1-flash-lite", // preview
-  "gemini-2.5-flash",
   "gemini-2.5-pro",
 ] as const;
 

@@ -2089,7 +2089,7 @@ Proxies Google's `GET https://generativelanguage.googleapis.com/v1beta/models` (
 {
   "models": [
     {
-      "id": "gemini-3.7-flash",
+      "id": "gemini-4-hydrogen",
       "displayName": "string|null",
       "description": "string|null",
       "inputTokenLimit": 0,

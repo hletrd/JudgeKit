@@ -16,7 +16,7 @@ export const chatWidgetPlugin: PluginDefinition = {
     claudeApiKey: "",
     claudeModel: "claude-sonnet-4-6",
     geminiApiKey: "",
-    geminiModel: "gemini-3.8-flash",
+    geminiModel: "gemini-4-hydrogen",
     assistantName: "",
     systemPrompt: "",
     knowledgeBase: "",

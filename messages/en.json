@@ -2225,7 +2225,7 @@
       "openrouterPricePerM": "per 1M tokens",
       "openrouterPriceUnavailable": "Pricing unavailable",
       "openrouterContextLabel": "context",
-      "geminiModelPlaceholder": "e.g. gemini-3.8-flash",
+      "geminiModelPlaceholder": "e.g. gemini-4-hydrogen",
       "geminiModelHint": "Enter a Gemini model id, or pick one from the lists below.",
       "geminiSearchLabel": "Search Gemini models",
       "geminiModelsNoKey": "Enter a valid Gemini API key to load the live model list.",
