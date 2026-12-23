@@ -38,13 +38,15 @@
 
 ### Quickstart
 
+You need Node.js and a running PostgreSQL that matches `DATABASE_URL` in `.env.example`.
+
 ```bash
 git clone https://github.com/hletrd/JudgeKit.git && cd JudgeKit
-bash scripts/setup.sh    # add --defaults for a non-interactive run
-npm run dev              # http://localhost:3000, log in with admin / admin123
+bash scripts/setup.sh --defaults    # no prompts, no Docker images
+npm run dev                         # http://localhost:3000, log in with admin / admin123
 ```
 
-You only need the Docker judge images for judging submissions, not for running the web app. [docs/agent-quickstart.md](docs/agent-quickstart.md) has a prompt for AI coding agents.
+At the first login you set a new password. You only need the Docker judge images for judging submissions, not for running the web app; `bash scripts/setup.sh` without `--defaults` asks which ones to build. [docs/agent-quickstart.md](docs/agent-quickstart.md) has a prompt for AI coding agents.
 
 ### Manual setup
 

@@ -6,7 +6,7 @@ Start Claude Code, Codex, OpenCode, Gemini CLI or another coding agent and paste
 Clone and set up JudgeKit (online judge platform) for local development.
 
 1. git clone https://github.com/hletrd/JudgeKit.git && cd JudgeKit
-2. Run `bash scripts/setup.sh` (or `bash scripts/setup.sh --defaults` for non-interactive)
+2. Run `bash scripts/setup.sh --defaults` (no prompts, builds no Docker images)
 3. Run `npm run dev` to start on http://localhost:3000
 4. Log in with admin / admin123
 
