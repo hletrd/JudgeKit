@@ -20,6 +20,51 @@
 
 ---
 
+## Quickstart with agents
+
+```sh
+claude "Set up https://github.com/hletrd/JudgeKit by following its docs/agent-quickstart.md"
+```
+
+Codex and other coding agents take the same text.
+
+## Slowstart for humans
+
+You need git, Node.js 24 or newer, OpenSSL and a running PostgreSQL. Create the database that `.env.example` expects:
+
+```bash
+psql -U postgres -c "CREATE ROLE judgekit LOGIN PASSWORD 'judgekit'"
+psql -U postgres -c "CREATE DATABASE judgekit OWNER judgekit"
+```
+
+On Ubuntu and Debian write `sudo -u postgres psql` instead of `psql -U postgres`, with PostgreSQL from Homebrew `psql postgres`.
+
+Then set up the app:
+
+```bash
+git clone https://github.com/hletrd/JudgeKit.git && cd JudgeKit
+bash scripts/setup.sh --defaults    # no prompts, no Docker images
+npm run dev                         # http://localhost:3000, log in with admin / admin123
+```
+
+You set a new password at the first login. If the setup stops after `Pulling schema from database...` without an error, it can't reach PostgreSQL: check `DATABASE_URL` in `.env`.
+
+The web app runs without Docker. Judging submissions needs the [judge images](#docker-judge-images); `bash scripts/setup.sh` without `--defaults` asks which ones to build, and [Language presets](docs/languages.md#docker-image-presets) describes the choices.
+
+<details>
+<summary>The same setup without the script</summary>
+
+```bash
+npm install
+cp .env.example .env        # set AUTH_SECRET (openssl rand -base64 32)
+npm run db:push
+npm run seed                # creates admin / admin123
+npm run languages:sync
+npm run dev
+```
+
+</details>
+
 ## Features
 
 - **Cross-platform (AMD64 + ARM64).** Full stack runs natively on both architectures: Next.js app, Rust judge worker, Rust sidecars, and the full supported judge-image set. Deploy on x86-64 servers or ARM64 (AWS Graviton, Ampere Altra, Apple Silicon) with automatic architecture detection, without emulation or cross-compilation
@@ -33,43 +78,6 @@
 - **Function-signature judging.** LeetCode-style `function` problems: define a typed signature (scalars + 1-D arrays incl. `double`) plus I/O examples, and the platform auto-generates a per-language harness + starter stub, judged across Python, C++, Java, JavaScript, TypeScript, Go, and C#. See [function-signature judging](docs/function-judging.md)
 - **Code similarity.** Rust-accelerated Jaccard n-gram analysis with TS fallback
 - **AI assistant.** Optional in-app coding helper (the `chat-widget` plugin) backed by multiple LLM providers: OpenAI, Anthropic Claude, Google Gemini, and OpenRouter. Admins pick the provider, model, and API key from the plugin admin page, with live model pickers for OpenRouter and Gemini. Gated by a system setting and off by default in exam/contest/recruiting modes. See [AI Assistant](docs/ai-assistant.md)
-
-## Getting Started
-
-### Quickstart
-
-You need Node.js and a running PostgreSQL that matches `DATABASE_URL` in `.env.example`.
-
-```bash
-git clone https://github.com/hletrd/JudgeKit.git && cd JudgeKit
-bash scripts/setup.sh --defaults    # no prompts, no Docker images
-npm run dev                         # http://localhost:3000, log in with admin / admin123
-```
-
-At the first login you set a new password. You only need the Docker judge images for judging submissions, not for running the web app; `bash scripts/setup.sh` without `--defaults` asks which ones to build. [docs/agent-quickstart.md](docs/agent-quickstart.md) has a prompt for AI coding agents.
-
-### Manual setup
-
-<details>
-<summary>Step-by-step instructions</summary>
-
-```bash
-npm install
-cp .env.example .env        # Set AUTH_SECRET (openssl rand -base64 32)
-npm run db:push
-npm run seed                 # Creates admin/admin123
-npm run dev
-```
-
-Optionally build judge Docker images:
-
-```bash
-docker build -t judge-python -f docker/Dockerfile.judge-python .
-```
-
-See [Language presets](docs/languages.md#docker-image-presets) for preset options (`core`, `popular`, `extended`, `all`).
-
-</details>
 
 ## Docker Judge Images
 
@@ -220,8 +228,7 @@ Or use the deploy script:
 Monitor workers at `/dashboard/admin/workers`.
 
 > **App-instance scaling:** judge workers can scale horizontally. The
-> Next.js app now supports two realtime modes for the routes that previously
-> required a single instance:
+> Next.js app has two realtime modes:
 > - process-local mode: declare `APP_INSTANCE_COUNT=1` (or
 >   `REALTIME_SINGLE_INSTANCE_ACK=1`) and keep the web tier single-instance
 > - shared PostgreSQL mode: set `REALTIME_COORDINATION_BACKEND=postgresql`
@@ -236,7 +243,7 @@ Monitor workers at `/dashboard/admin/workers`.
 
 - Docker socket proxy: The deployment uses a dedicated `docker-proxy` service (`tecnativa/docker-socket-proxy`, digest-pinned in compose) as the only container with direct `/var/run/docker.sock` access. The **judge worker only** talks to Docker through `DOCKER_HOST=tcp://docker-proxy:2375`; the Next.js app uses the worker’s authenticated internal API instead of direct daemon access.
 - `/judge-workspaces`: Must exist on the host before starting the stack. It is used as the shared workspace volume between the judge worker and sibling judge containers.
-- `COMPILER_RUNNER_URL`: Set to `http://judge-worker:3001` in the app container to delegate interactive code execution to the Rust runner. When a runner URL is configured, local Docker fallback is now disabled by default; set `ENABLE_COMPILER_LOCAL_FALLBACK=1` only for explicit development/debug scenarios.
+- `COMPILER_RUNNER_URL`: Set to `http://judge-worker:3001` in the app container to delegate interactive code execution to the Rust runner. When a runner URL is configured, local Docker fallback is disabled by default; set `ENABLE_COMPILER_LOCAL_FALLBACK=1` only for explicit development/debug scenarios.
 - Output-only languages: `plaintext`, `verilog`, `systemverilog`, and
   `vhdl` run through the shared `judge-node` image. HDL support is
   intentionally limited to literal output statements (`$display`/`$write`/`$strobe`
