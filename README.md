@@ -22,17 +22,17 @@
 
 ## Features
 
-- **Cross-platform (AMD64 + ARM64)** — Full stack runs natively on both architectures: Next.js app, Rust judge worker, Rust sidecars, and the full supported judge-image set. Deploy on x86-64 servers or ARM64 (AWS Graviton, Ampere Altra, Apple Silicon) with automatic architecture detection — no emulation, no cross-compilation
-- **125 languages** — C/C++, Java, Python, Rust, Go, Deno, Bun, Gleam, Lean 4, Hare, Koka, Chapel, Elm, Idris 2, plaintext, HDL output-only modes, and [many more](docs/languages.md), all with multi-arch Docker images and admin-customizable compile/run settings
-- **Scalable judging** — Distributed judge workers with automatic registration and heartbeats. Live admin dashboard. Deploy across multiple machines with a single script
-- **Warm container pool** — Admin-configurable pool of pre-started, single-use judge containers kept warm per language, so the RUN phase skips Docker cold start. Compile stays cold, and anything the warm path can't safely serve falls back to a normal cold `docker run`. Off by default; kill switch and per-deployment default via env vars. See [Judge Workers → Warm container pool](docs/judge-workers.md#warm-container-pool)
-- **Secure execution** — Docker containers with no network, seccomp, memory/CPU limits
-- **Role-based access** — Super admin, admin, instructor, assistant (group-scoped TA), student. Capabilities are granular (43 of them) and admin-editable; the assistant role is intentionally view+comment-only and respects per-group `group_instructors.role` assignments.
-- **Classroom management** — Groups, enrollments, assignments with deadlines and late penalties
-- **Contest system** — IOI and ICPC scoring, scheduled and windowed modes, real-time leaderboard, anti-cheat
-- **Function-signature judging** — LeetCode-style `function` problems: define a typed signature (scalars + 1-D arrays incl. `double`) plus I/O examples, and the platform auto-generates a per-language harness + starter stub, judged across Python, C++, Java, JavaScript, TypeScript, Go, and C#. See [function-signature judging](docs/function-judging.md)
-- **Code similarity** — Rust-accelerated Jaccard n-gram analysis with TS fallback
-- **AI assistant** — Optional in-app coding helper (the `chat-widget` plugin) backed by multiple LLM providers — OpenAI, Anthropic Claude, Google Gemini, and OpenRouter. Admins pick the provider, model, and API key from the plugin admin page, with live model pickers for OpenRouter and Gemini. Gated by a system setting and off by default in exam/contest/recruiting modes. See [AI Assistant](docs/ai-assistant.md)
+- **Cross-platform (AMD64 + ARM64).** Full stack runs natively on both architectures: Next.js app, Rust judge worker, Rust sidecars, and the full supported judge-image set. Deploy on x86-64 servers or ARM64 (AWS Graviton, Ampere Altra, Apple Silicon) with automatic architecture detection, without emulation or cross-compilation
+- **125 languages.** C/C++, Java, Python, Rust, Go, Deno, Bun, Gleam, Lean 4, Hare, Koka, Chapel, Elm, Idris 2, plaintext, HDL output-only modes, and [many more](docs/languages.md), all with multi-arch Docker images and admin-customizable compile/run settings
+- **Scalable judging.** Distributed judge workers with automatic registration and heartbeats. Live admin dashboard. Deploy across multiple machines with a single script
+- **Warm container pool.** Admin-configurable pool of pre-started, single-use judge containers kept warm per language, so the RUN phase skips Docker cold start. Compile stays cold, and anything the warm path can't safely serve falls back to a normal cold `docker run`. Off by default; kill switch and per-deployment default via env vars. See [Judge Workers → Warm container pool](docs/judge-workers.md#warm-container-pool)
+- **Secure execution.** Docker containers with no network, seccomp, memory/CPU limits
+- **Role-based access.** Super admin, admin, instructor, assistant (group-scoped TA), student. Capabilities are granular (43 of them) and admin-editable; the assistant role is intentionally view+comment-only and respects per-group `group_instructors.role` assignments.
+- **Classroom management.** Groups, enrollments, assignments with deadlines and late penalties
+- **Contest system.** IOI and ICPC scoring, scheduled and windowed modes, real-time leaderboard, anti-cheat
+- **Function-signature judging.** LeetCode-style `function` problems: define a typed signature (scalars + 1-D arrays incl. `double`) plus I/O examples, and the platform auto-generates a per-language harness + starter stub, judged across Python, C++, Java, JavaScript, TypeScript, Go, and C#. See [function-signature judging](docs/function-judging.md)
+- **Code similarity.** Rust-accelerated Jaccard n-gram analysis with TS fallback
+- **AI assistant.** Optional in-app coding helper (the `chat-widget` plugin) backed by multiple LLM providers: OpenAI, Anthropic Claude, Google Gemini, and OpenRouter. Admins pick the provider, model, and API key from the plugin admin page, with live model pickers for OpenRouter and Gemini. Gated by a system setting and off by default in exam/contest/recruiting modes. See [AI Assistant](docs/ai-assistant.md)
 
 ## Getting Started
 
@@ -71,7 +71,7 @@ See [Language presets](docs/languages.md#docker-image-presets) for preset option
 
 ## Docker Judge Images
 
-102 language-specific Docker images for sandboxed code execution on both AMD64 and ARM64. (The 125 language variants include multiple compiler standards and modes — e.g. `c89`, `cpp20`, `cpp23`, `cpp26`, `clang_c23`, and `clang_cpp23` — that share a single Docker image; the 102 images cover every distinct image, while 125 is the total count of named language variants.)
+102 language-specific Docker images for sandboxed code execution on both AMD64 and ARM64. The 125 language variants include multiple compiler standards and modes (e.g. `c89`, `cpp20`, `cpp23`, `cpp26`, `clang_c23`, and `clang_cpp23`) that share a single Docker image; the 102 images cover every distinct image, while 125 is the total count of named language variants.
 
 | Image | amd64 | arm64 | Image | amd64 | arm64 |
 |-------|-------|-------|-------|-------|-------|
@@ -217,12 +217,12 @@ Or use the deploy script:
 
 Monitor workers at `/dashboard/admin/workers`.
 
-> **App-instance scaling note:** judge workers can scale horizontally. The
+> **App-instance scaling:** judge workers can scale horizontally. The
 > Next.js app now supports two realtime modes for the routes that previously
 > required a single instance:
-> - **process-local mode** — declare `APP_INSTANCE_COUNT=1` (or
+> - process-local mode: declare `APP_INSTANCE_COUNT=1` (or
 >   `REALTIME_SINGLE_INSTANCE_ACK=1`) and keep the web tier single-instance
-> - **shared PostgreSQL mode** — set `REALTIME_COORDINATION_BACKEND=postgresql`
+> - shared PostgreSQL mode: set `REALTIME_COORDINATION_BACKEND=postgresql`
 >   so SSE connection-cap enforcement and anti-cheat heartbeat deduplication use
 >   the database instead of process-local memory
 >
@@ -232,15 +232,15 @@ Monitor workers at `/dashboard/admin/workers`.
 
 ### Prerequisites
 
-- **Docker socket proxy**: The deployment uses a dedicated `docker-proxy` service (`tecnativa/docker-socket-proxy`, digest-pinned in compose) as the only container with direct `/var/run/docker.sock` access. The **judge worker only** talks to Docker through `DOCKER_HOST=tcp://docker-proxy:2375`; the Next.js app uses the worker’s authenticated internal API instead of direct daemon access.
-- **`/judge-workspaces`**: Must exist on the host before starting the stack — used as the shared workspace volume between the judge worker and sibling judge containers.
-- **`COMPILER_RUNNER_URL`**: Set to `http://judge-worker:3001` in the app container to delegate interactive code execution to the Rust runner. When a runner URL is configured, local Docker fallback is now disabled by default; set `ENABLE_COMPILER_LOCAL_FALLBACK=1` only for explicit development/debug scenarios.
-- **Output-only languages**: `plaintext`, `verilog`, `systemverilog`, and
-  `vhdl` run through the shared `judge-node` image. HDL support here is
+- Docker socket proxy: The deployment uses a dedicated `docker-proxy` service (`tecnativa/docker-socket-proxy`, digest-pinned in compose) as the only container with direct `/var/run/docker.sock` access. The **judge worker only** talks to Docker through `DOCKER_HOST=tcp://docker-proxy:2375`; the Next.js app uses the worker’s authenticated internal API instead of direct daemon access.
+- `/judge-workspaces`: Must exist on the host before starting the stack. It is used as the shared workspace volume between the judge worker and sibling judge containers.
+- `COMPILER_RUNNER_URL`: Set to `http://judge-worker:3001` in the app container to delegate interactive code execution to the Rust runner. When a runner URL is configured, local Docker fallback is now disabled by default; set `ENABLE_COMPILER_LOCAL_FALLBACK=1` only for explicit development/debug scenarios.
+- Output-only languages: `plaintext`, `verilog`, `systemverilog`, and
+  `vhdl` run through the shared `judge-node` image. HDL support is
   intentionally limited to literal output statements (`$display`/`$write`/`$strobe`
   for Verilog/SystemVerilog and `report` for VHDL), not full simulation.
-- **`TRUSTED_DOCKER_REGISTRIES`**: Optional comma-separated allowlist for externally qualified image references (for example `ghcr.io/your-org/,registry.example.com/`). Unqualified local images such as `judge-python:latest` remain allowed.
-- The `deploy-docker.sh` script handles setup automatically (server-side builds, architecture detection, nginx config, and a post-deploy `docker container/image/builder/volume` prune that's DB-running-guarded — opt out with `SKIP_POST_DEPLOY_PRUNE=1`). See [Deployment Guide](docs/deployment.md).
+- `TRUSTED_DOCKER_REGISTRIES`: Optional comma-separated allowlist for externally qualified image references (for example `ghcr.io/your-org/,registry.example.com/`). Unqualified local images such as `judge-python:latest` remain allowed.
+- The `deploy-docker.sh` script handles setup automatically (server-side builds, architecture detection, nginx config, and a post-deploy `docker container/image/builder/volume` prune that's DB-running-guarded; opt out with `SKIP_POST_DEPLOY_PRUNE=1`). See [Deployment Guide](docs/deployment.md).
 
 ## Platform Modes
 
@@ -267,40 +267,40 @@ Default: `homework`. Change in admin settings or directly in the database (`syst
 
 The client uses `GET /api/v1/time` to align its clock with the database server before rendering exam countdowns and submission deadline UIs. The endpoint returns DB server time (`SELECT EXTRACT(EPOCH FROM NOW())`), not app-server time, so the countdown displayed to the user matches the time the server uses to enforce deadlines (which also uses DB `NOW()`).
 
-- **Endpoint:** `GET /api/v1/time`
-- **Response:** `{ "timestamp": <number> }` (ms since Unix epoch, DB server clock).
-- **Caching:** the route is `dynamic = "force-dynamic"` so Next.js does not serve stale timestamps from a static cache.
-- **Why DB time:** the app server and database may run on separate hosts with independent clocks. Using DB time on both sides eliminates the "submission rejected with N seconds remaining" UX bug class when the app-server clock drifts.
-- **Regression test:** `tests/unit/api/time-route-db-time.test.ts` (source-level guard against accidental reverts to `Date.now()` or removal of `force-dynamic`).
+- Endpoint: `GET /api/v1/time`
+- Response: `{ "timestamp": <number> }` (ms since Unix epoch, DB server clock).
+- Caching: the route is `dynamic = "force-dynamic"` so Next.js does not serve stale timestamps from a static cache.
+- Why DB time: the app server and database may run on separate hosts with independent clocks. Using DB time on both sides eliminates the "submission rejected with N seconds remaining" UX bug class when the app-server clock drifts.
+- Regression test: `tests/unit/api/time-route-db-time.test.ts` (source-level guard against accidental reverts to `Date.now()` or removal of `force-dynamic`).
 
 ## Development Scripts
 
-- `npm run lint` — ESLint over the TypeScript / TSX sources.
-- `npm run lint:bash` — `bash -n` syntax check over `deploy-docker.sh` and `deploy.sh` (catches syntax errors before deploy invocation).
-- `npx tsc --noEmit` — Type-check without emitting JS.
-- `npm run build` — Next.js production build.
-- `npm run test:unit` / `:integration` / `:component` / `:security` / `:e2e` — Vitest and Playwright test suites (integration / e2e require a provisioned PostgreSQL + Playwright sidecar; see `docs/deployment.md`).
-- `npm run test:harness` — compile-and-run smoke tests for function-judging harnesses; toolchain-gated (skips any language whose toolchain is absent). See [function-signature judging](docs/function-judging.md#testing).
-- `npm run languages:sync` — sync built-in language defaults (`DEFAULT_JUDGE_LANGUAGES`) into the database language config table, inserting missing entries and updating changed metadata.
+- `npm run lint`: ESLint over the TypeScript / TSX sources.
+- `npm run lint:bash`: `bash -n` syntax check over `deploy-docker.sh` and `deploy.sh` (catches syntax errors before deploy invocation).
+- `npx tsc --noEmit`: Type-check without emitting JS.
+- `npm run build`: Next.js production build.
+- `npm run test:unit` / `:integration` / `:component` / `:security` / `:e2e`: Vitest and Playwright test suites (integration / e2e require a provisioned PostgreSQL + Playwright sidecar; see `docs/deployment.md`).
+- `npm run test:harness`: compile-and-run smoke tests for function-judging harnesses; toolchain-gated (skips any language whose toolchain is absent). See [function-signature judging](docs/function-judging.md#testing).
+- `npm run languages:sync`: sync built-in language defaults (`DEFAULT_JUDGE_LANGUAGES`) into the database language config table, inserting missing entries and updating changed metadata.
 
 ## Documentation
 
-- [API Reference](docs/api.md) — all REST endpoints, authentication, request/response formats
-- [Deployment Guide](docs/deployment.md) — provisioning, deploy scripts, nginx, post-deploy checks
-- [Deployment Automation](docs/deployment-automation.md) — current production deploy baseline, CI verification path, and CD status
-- [Monitoring & Alerting](docs/monitoring.md) — health surfaces, metrics, and minimum operator alerting guidance
-- [Authentication](docs/authentication.md) — sign-in flow, session token & cookie architecture, password policy, API smoke test
-- [Admin Security Operations](docs/admin-security-operations.md) — lockout policy, MFA/SSO integration guidance, and dependency scanning baseline
-- [Internationalization](docs/i18n.md) — en/ko message bundles, adding strings, and the runtime-built-key rules
-- [Languages](docs/languages.md) — all 125 variants, Docker image presets, admin management
-- [Judge Workers](docs/judge-workers.md) — multi-worker architecture, registration, deployment, warm container pool
-- [AI Assistant](docs/ai-assistant.md) — chat-widget plugin, LLM providers (OpenAI/Claude/Gemini/OpenRouter), model pickers, key storage
-- [Privacy & Retention](docs/privacy-retention.md) — current retention windows and handling rules for sensitive operational data
-- [High-Stakes Operations](docs/high-stakes-operations.md) — operational truth and launch checks for recruiting, exams, and serious contests
-- [Exam Integrity Model](docs/exam-integrity-model.md) — what the current anti-cheat telemetry does and does not prove
-- [Judge Worker Incident Runbook](docs/judge-worker-incident-runbook.md) — operational response guide for the privileged worker boundary
-- [Operator Incident Runbook](docs/operator-incident-runbook.md) — containment and recovery checklist for backup/restore failures and credential leaks
-- [High-Stakes Validation Matrix](docs/high-stakes-validation-matrix.md) — required evidence before changing exam/public-contest GO/NO-GO decisions
+- [API Reference](docs/api.md): all REST endpoints, authentication, request/response formats
+- [Deployment Guide](docs/deployment.md): provisioning, deploy scripts, nginx, post-deploy checks
+- [Deployment Automation](docs/deployment-automation.md): current production deploy baseline, CI verification path, and CD status
+- [Monitoring & Alerting](docs/monitoring.md): health surfaces, metrics, and minimum operator alerting guidance
+- [Authentication](docs/authentication.md): sign-in flow, session token & cookie architecture, password policy, API smoke test
+- [Admin Security Operations](docs/admin-security-operations.md): lockout policy, MFA/SSO integration guidance, and dependency scanning baseline
+- [Internationalization](docs/i18n.md): en/ko message bundles, adding strings, and the runtime-built-key rules
+- [Languages](docs/languages.md): all 125 variants, Docker image presets, admin management
+- [Judge Workers](docs/judge-workers.md): multi-worker architecture, registration, deployment, warm container pool
+- [AI Assistant](docs/ai-assistant.md): chat-widget plugin, LLM providers (OpenAI/Claude/Gemini/OpenRouter), model pickers, key storage
+- [Privacy & Retention](docs/privacy-retention.md): current retention windows and handling rules for sensitive operational data
+- [High-Stakes Operations](docs/high-stakes-operations.md): operational truth and launch checks for recruiting, exams, and serious contests
+- [Exam Integrity Model](docs/exam-integrity-model.md): what the current anti-cheat telemetry does and does not prove
+- [Judge Worker Incident Runbook](docs/judge-worker-incident-runbook.md): operational response guide for the privileged worker boundary
+- [Operator Incident Runbook](docs/operator-incident-runbook.md): containment and recovery checklist for backup/restore failures and credential leaks
+- [High-Stakes Validation Matrix](docs/high-stakes-validation-matrix.md): required evidence before changing exam/public-contest GO/NO-GO decisions
 
 ## License
 
