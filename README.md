@@ -36,20 +36,15 @@
 
 ## Getting Started
 
-### Quickstart for Agents
+### Quickstart
 
-Paste the following prompt into [Claude Code](https://claude.com/claude-code), [Codex](https://openai.com/index/codex/), [OpenCode](https://opencode.ai/), [Gemini CLI](https://github.com/google-gemini/gemini-cli), or any AI coding agent:
-
-```text
-Clone and set up JudgeKit (online judge platform) for local development.
-
-1. git clone https://github.com/hletrd/JudgeKit.git && cd JudgeKit
-2. Run `bash scripts/setup.sh` (or `bash scripts/setup.sh --defaults` for non-interactive)
-3. Run `npm run dev` to start on http://localhost:3000
-4. Log in with admin / admin123
-
-Do NOT build Docker judge images — they are only needed for submission judging, not for running the web app.
+```bash
+git clone https://github.com/hletrd/JudgeKit.git && cd JudgeKit
+bash scripts/setup.sh    # add --defaults for a non-interactive run
+npm run dev              # http://localhost:3000, log in with admin / admin123
 ```
+
+You only need the Docker judge images for judging submissions, not for running the web app. [docs/agent-quickstart.md](docs/agent-quickstart.md) has a prompt for AI coding agents.
 
 ### Manual setup
 
