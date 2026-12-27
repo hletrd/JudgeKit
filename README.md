@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/hletrd/JudgeKit"><img src="https://img.shields.io/badge/GitHub-JudgeKit-181717?logo=github" alt="GitHub" /></a>
   <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" alt="Next.js 16" />
-  <img src="https://img.shields.io/badge/TypeScript-7.0-blue?logo=typescript" alt="TypeScript 7.0" />
+  <img src="https://img.shields.io/badge/TypeScript-6.0-blue?logo=typescript" alt="TypeScript 6.0" />
   <img src="https://img.shields.io/badge/PostgreSQL-Drizzle_ORM-green?logo=postgresql" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Docker-Sandboxed-2496ED?logo=docker" alt="Docker" />
   <img src="https://img.shields.io/badge/Platform-AMD64_%7C_ARM64-orange?logo=linux" alt="AMD64 | ARM64" />
@@ -108,10 +108,11 @@ npm run dev
 | `judge-wat` | 235 MB | 97 MB | `judge-prolog` | 245 MB | 192 MB |
 | `judge-raku` | 258 MB | 212 MB | `judge-node` | 260 MB | 188 MB |
 | `judge-elm` | 276 MB | 186 MB | `judge-hare` | 287 MB | 181 MB |
-| `judge-roc` | 293 MB | 207 MB | `judge-clojure` | 312 MB | 229 MB |
-| `judge-fortran` | 323 MB | 213 MB | `judge-cpp` | 340 MB | 231 MB |
-| `judge-go` | 357 MB | 237 MB | `judge-haxe` | 377 MB | 277 MB |
-| `judge-nelua` | 380 MB | 277 MB | `judge-scheme` | 404 MB | 298 MB |
+| `judge-roc` | 293 MB | 207 MB | `judge-pypy` | 293 MB | 227 MB |
+| `judge-clojure` | 312 MB | 229 MB | `judge-fortran` | 323 MB | 213 MB |
+| `judge-cpp` | 340 MB | 231 MB | `judge-go` | 357 MB | 237 MB |
+| `judge-haxe` | 377 MB | 277 MB | `judge-nelua` | 380 MB | 277 MB |
+| `judge-simula` | 403 MB | 292 MB | `judge-scheme` | 404 MB | 298 MB |
 | `judge-rescript` | 406 MB | 283 MB | `judge-clean` | 415 MB | 126 MB |
 | `judge-carp` | 418 MB | 303 MB | `judge-objective-c` | 427 MB | 305 MB |
 | `judge-freebasic` | 441 MB | 320 MB | `judge-ada` | 443 MB | 315 MB |
