@@ -981,6 +981,7 @@ remote_rsync -az --delete \
     --exclude='tests/' \
     --exclude='.playwright/' \
     --exclude='backups/' \
+    --exclude='docs/agent-notes/' \
     --exclude='._*' \
     "${SCRIPT_DIR}/" \
     "${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}/"
@@ -1588,6 +1589,7 @@ chmod 600 ${q_file}"
             --exclude='tests/' \
             --exclude='.playwright/' \
             --exclude='backups/' \
+            --exclude='docs/agent-notes/' \
             --exclude='._*' \
             -e "ssh -i ${WKEY} ${SSH_OPTS}" \
             "${SCRIPT_DIR}/" \
